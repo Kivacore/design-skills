@@ -2,14 +2,14 @@
 
 ## Read this when
 
-- You need to decide which component stack should render a Docyrus field.
+- You need to decide which component stack should render a Kiva field.
 - A field type has no editable component yet.
 - You are building manual metadata-driven UIs and want safe fallback behavior.
-- You need to extend Docyrus UI for a new field type without breaking forms, details, and inline editing.
+- You need to extend Kiva UI for a new field type without breaking forms, details, and inline editing.
 
 ## Single source of truth
 
-Docyrus field rendering should flow through the shared field maps exposed by `useDocyrusFieldComponent`:
+Kiva field rendering should flow through the shared field maps exposed by `useKivaFieldComponent`:
 
 - `FORM_FIELD_MAP`
 - `VALUE_RENDERER_MAP`
@@ -19,14 +19,14 @@ Use these indirectly through:
 
 - `DynamicFormField`
 - `DynamicValue`
-- `useDocyrusFormView`
-- `useDocyrusFieldComponent`
+- `useKivaFormView`
+- `useKivaFieldComponent`
 
 Do **not** create a parallel local switch statement unless there is a very strong reason.
 
 ## Render-context lookup matrix
 
-`useDocyrusFieldComponent(field.type, kind)` supports five render kinds:
+`useKivaFieldComponent(field.type, kind)` supports five render kinds:
 
 | kind | Typical use | Unknown / unsupported fallback |
 |------|-------------|--------------------------------|
@@ -58,7 +58,7 @@ This fallback behavior is the baseline for every manual page and hook-first page
 - returned for the `editable-value` kind regardless of field type
 - internally decides whether the field behaves like inline edit, instant save, explicit save, popover edit, or read-only display
 
-### `useDocyrusFormView`
+### `useKivaFormView`
 
 - uses `form-field` in editable mode
 - uses `value-renderer` in read-only mode
@@ -101,8 +101,8 @@ That is the natural mode for detail pages, approval reviews, summaries, and read
 When building a manual dynamic page, use this decision order:
 
 ```tsx
-const FormField = useDocyrusFieldComponent(field.type, 'form-field');
-const Value = useDocyrusFieldComponent(field.type, 'value-renderer');
+const FormField = useKivaFieldComponent(field.type, 'form-field');
+const Value = useKivaFieldComponent(field.type, 'value-renderer');
 
 if (mode === 'view') {
   return <Value field={field} value={value} record={record} enumOptions={options} />;
@@ -117,7 +117,7 @@ return mode === 'create'
   : <Value field={field} value={value} record={record} enumOptions={options} />;
 ```
 
-This keeps manual pages aligned with hook-first Docyrus behavior.
+This keeps manual pages aligned with hook-first Kiva behavior.
 
 ## When a field type needs more than mapping
 
@@ -133,13 +133,13 @@ A field can be “supported” in the map but still render weakly if its support
 
 ## Adding support for a new field type
 
-When extending Docyrus UI, check all relevant layers:
+When extending Kiva UI, check all relevant layers:
 
 1. add the editable component to `FORM_FIELD_MAP` if the type is editable
 2. add the read-only renderer to `VALUE_RENDERER_MAP`
 3. add the grid cell component or fallback strategy if the type should appear richly in grids
 4. update any companion read/write logic if the field stores secondary keys
-5. verify `useDocyrusFormView`, `DynamicFormField`, `DynamicValue`, and `EditableValue` behavior
+5. verify `useKivaFormView`, `DynamicFormField`, `DynamicValue`, and `EditableValue` behavior
 
 ## Debug checklist
 

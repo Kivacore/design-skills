@@ -2,7 +2,7 @@
 
 ## Use this path when
 
-- The page is a standard Docyrus create, edit, or read-only record screen.
+- The page is a standard Kiva create, edit, or read-only record screen.
 - You want field metadata, item loading, option hydration, and submit behavior handled in one place.
 - You want the same field list to render as editable inputs in one mode and value renderers in another.
 
@@ -11,16 +11,16 @@
 ```tsx
 'use client';
 
-import { useDocyrusAuth } from '@docyrus/signin';
-import { useDocyrusFormView } from '@docyrus/ui/library/hooks/use-docyrus-form-view';
-import { Button } from '@docyrus/ui/primitives/ui/button';
+import { useKivaAuth } from '@kivacore/signin';
+import { useKivaFormView } from '@kivacore/ui/library/hooks/use-kiva-form-view';
+import { Button } from '@kivacore/ui/primitives/ui/button';
 
 export function CreateContactForm() {
-  const { client } = useDocyrusAuth();
+  const { client } = useKivaAuth();
 
   if (!client) return null;
 
-  const formView = useDocyrusFormView({
+  const formView = useKivaFormView({
     client,
     appSlug: 'crm',
     dataSourceSlug: 'contacts',
@@ -59,10 +59,10 @@ export function CreateContactForm() {
 
 ## Click-to-edit detail mode
 
-In `view` mode, `clickToEdit: true` swaps the plain value layout for `EditableRecordDetail` while still using the normal Docyrus submit pipeline.
+In `view` mode, `clickToEdit: true` swaps the plain value layout for `EditableRecordDetail` while still using the normal Kiva submit pipeline.
 
 ```tsx
-const detailView = useDocyrusFormView({
+const detailView = useKivaFormView({
   client,
   appSlug: 'crm',
   dataSourceSlug: 'contacts',
@@ -99,7 +99,7 @@ The hook resolves components from the shared field-component registry:
 - editable mode → `form-field`
 - read-only mode → `value-renderer`
 
-It does not keep a separate form/detail mapping system. That means `useDocyrusFormView`, `DynamicFormField`, `DynamicValue`, and data-grid field behavior stay aligned when the registry changes.
+It does not keep a separate form/detail mapping system. That means `useKivaFormView`, `DynamicFormField`, `DynamicValue`, and data-grid field behavior stay aligned when the registry changes.
 
 ## Why this hook is usually the default
 
@@ -121,7 +121,7 @@ It also derives the required backend `columns`, including companion columns for 
 
 ## Default recommendation
 
-Start with `useDocyrusFormView` unless the page already has its own form state, its own item query lifecycle, or a heavily custom layout system that would fight the hook.
+Start with `useKivaFormView` unless the page already has its own form state, its own item query lifecycle, or a heavily custom layout system that would fight the hook.
 
 For deeper inline editing and renderer behavior, also read `advanced-inline-edit-and-renderers.md`.
 For shared field-map behavior and unsupported-field defaults, also read `field-type-mapping-and-fallbacks.md`.

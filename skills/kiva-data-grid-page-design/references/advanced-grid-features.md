@@ -1,13 +1,13 @@
-# Advanced Docyrus DataGrid Features
+# Advanced Kiva DataGrid Features
 
-These are first-class `useDocyrusDataGrid` options/return values beyond the core toolbar + query wiring covered in `hook-pages.md`. All are opt-in and backward compatible.
+These are first-class `useKivaDataGrid` options/return values beyond the core toolbar + query wiring covered in `hook-pages.md`. All are opt-in and backward compatible.
 
 ## Pivot filter strips
 
 Stack one or more count-tagged pill strips above the grid toolbar for one-dimension quick filtering (status, priority, owner, date bucket, …). The hook owns all the state — no consumer glue.
 
 ```tsx
-const { table, gridProps, toolbar, pivotFilterRule } = useDocyrusDataGrid<Row>({
+const { table, gridProps, toolbar, pivotFilterRule } = useKivaDataGrid<Row>({
   client, appSlug, dataSourceSlug,
   pivotFilters: [
     { fieldSlug: 'status' },
@@ -17,13 +17,13 @@ const { table, gridProps, toolbar, pivotFilterRule } = useDocyrusDataGrid<Row>({
 });
 ```
 
-- Each entry configures a `<PivotFilter>` via `useDocyrusPivotFilter` internally and renders inside the returned `toolbar` automatically (strips stack at the top).
+- Each entry configures a `<PivotFilter>` via `useKivaPivotFilter` internally and renders inside the returned `toolbar` automatically (strips stack at the top).
 - Selections are **AND-merged** into the items query filter; pill counts cross-react bidirectionally and also react to toolbar / side / saved-view filtering.
 - `pivotFilterRule` (return) is the current AND-combined `Array<PivotFilterRule> | null`, already merged into the query — expose it for a "N filters active" badge or persistence.
-- `pivotFiltersStrip` (return) is the same interactive element, exposed so composer hooks (e.g. `useDocyrusDataGallery`) can mount it in their own toolbar.
+- `pivotFiltersStrip` (return) is the same interactive element, exposed so composer hooks (e.g. `useKivaDataGallery`) can mount it in their own toolbar.
 - Supported axis field types: `field-select` / `field-status` / `field-radioGroup` / `field-relation` (list), `field-userSelect` (user), `field-date` / `field-dateTime` (date buckets). Multi-value fields (`field-multiSelect`, `field-tagSelect`, `field-userMultiSelect`) are **not** valid pivot axes (backend rejects them).
 
-For non-grid surfaces (calendar, map, custom layout) use the standalone `<DocyrusPivotFilterGroup>` instead.
+For non-grid surfaces (calendar, map, custom layout) use the standalone `<KivaPivotFilterGroup>` instead.
 
 ## Side-panel filter rail
 
@@ -31,7 +31,7 @@ A persistent left-rail filter panel that complements (does not replace) the tool
 
 ```tsx
 const { table, gridProps, toolbar, sideFilters, sideFiltersExpanded, setSideFiltersExpanded } =
-  useDocyrusDataGrid<Row>({
+  useKivaDataGrid<Row>({
     client, appSlug, dataSourceSlug,
     enableSideFilters: true,
     sideFiltersConfig: {
@@ -68,7 +68,7 @@ return (
 - `relationIconFields?: Record<string, string>` — map a relation field slug (on **this** data source) to a field slug on the **related** data source that holds the display icon (`field-icon` string like `'huge ai-brain-03'`, or a `field-image` value). The cell prefixes the name with the icon and the projection grows to `<relationSlug>(id, name, autonumber_id, <iconFieldSlug>)`.
 
 ```tsx
-useDocyrusDataGrid<Row>({
+useKivaDataGrid<Row>({
   client, appSlug, dataSourceSlug,
   getRelationHref: ({ relatedId, fieldSlug }) => `/records/${fieldSlug}/${relatedId}`,
   relationIconFields: { organization: 'company_icon', country: 'flag_image' }
@@ -92,7 +92,7 @@ Forwarded straight to `useDataGrid`:
 Drop field slugs from the data-source metadata **before** anything consumes it (columns, items query, saved-view restore, filter/sort menus, exports):
 
 ```tsx
-useDocyrusDataGrid<Row>({
+useKivaDataGrid<Row>({
   client, appSlug, dataSourceSlug,
   // Backend metadata still advertises these but the DB no longer has the
   // columns, so the items endpoint 500s with `column "X" does not exist`.
@@ -104,30 +104,30 @@ Prefer fixing the backend metadata; this is a temporary unblock. The Set is memo
 
 ## Companion record form (`formViewProps`)
 
-The hook resolves the saved form bound to the active view and returns a ready-to-spread payload for a companion `useDocyrusFormView`:
+The hook resolves the saved form bound to the active view and returns a ready-to-spread payload for a companion `useKivaFormView`:
 
 ```tsx
-const { formViewProps, activeViewForm } = useDocyrusDataGrid<Row>({
+const { formViewProps, activeViewForm } = useKivaDataGrid<Row>({
   client, appSlug, dataSourceSlug,
   defaultFormLayout      // optional fallback layout when the view has no bound form
 });
 
 // In the record dialog:
-const formView = useDocyrusFormView({ client, appSlug, dataSourceSlug, ...formViewProps });
+const formView = useKivaFormView({ client, appSlug, dataSourceSlug, ...formViewProps });
 ```
 
 - `formViewProps.formLayout` is the bound form's layout, the `defaultFormLayout` fallback, or `null` (auto-build a single-column form from the data-source fields).
 - `formViewProps.dataSource` forwards the grid's already-resolved schema so the form reuses it instead of issuing its own `getBySlug` per dialog open.
 - Also exposed: `activeViewFormId`, `activeViewForm`.
 
-For building the record form itself, load the `docyrus-record-detail-form-design` skill.
+For building the record form itself, load the `kiva-record-detail-form-design` skill.
 
 ## Reactive selection
 
 `selectedRows: Array<TData>` and `selectedRowCount: number` are reactive — reading them in the page render re-renders on selection change. Use them to drive a contextual header button without `useEffect`/ref glue:
 
 ```tsx
-const { selectedRows, selectedRowCount } = useDocyrusDataGrid<Row>({ /* ... */ });
+const { selectedRows, selectedRowCount } = useKivaDataGrid<Row>({ /* ... */ });
 
 {selectedRowCount > 0 && (
   <Button onClick={() => emailSelected(selectedRows)}>
@@ -143,12 +143,12 @@ For actions inside the floating selection bar instead, use the `extraBulkActions
 A complete CRUD page typically composes the grid hook with a record form dialog, a delete-confirm dialog, and the import wizard:
 
 ```tsx
-const { table, gridProps, toolbar, reload, dataSource } = useDocyrusDataGrid<Row>({
+const { table, gridProps, toolbar, reload, dataSource } = useKivaDataGrid<Row>({
   client, appSlug, dataSourceSlug, collection, actionsColumn, users
 });
 
 // Import wizard — feed it the schema the grid already resolved.
-const { openWizard, wizard } = useDocyrusDataImportWizard({
+const { openWizard, wizard } = useKivaDataImportWizard({
   client, appSlug, dataSourceSlug,
   fields: dataSource?.fields,
   onImported: reload
@@ -167,7 +167,7 @@ return (
 ```
 
 - Build `actionsColumn` with `getDataGridActionsColumn({ cell })` and wire your own Expand / Edit / Duplicate / Delete affordances; the hook pins it left as the second reserved column.
-- `useDocyrusDataImportWizard({ client, appSlug, dataSourceSlug, fields?, onImported })` returns `{ openWizard, wizard }`. Pass `dataSource?.fields` so it reuses the grid's schema; call `reload` from `onImported` to refresh rows after import. It returns `wizard: null` when `enabled` is `false` (feature-flag friendly).
+- `useKivaDataImportWizard({ client, appSlug, dataSourceSlug, fields?, onImported })` returns `{ openWizard, wizard }`. Pass `dataSource?.fields` so it reuses the grid's schema; call `reload` from `onImported` to refresh rows after import. It returns `wizard: null` when `enabled` is `false` (feature-flag friendly).
 - Pass `onSubmitSuccess={reload}` from the record form dialog so the grid refreshes after create/edit.
 
 See `apps/playground/src/pages/organizations-page.tsx` for the canonical reference implementation of this pattern.

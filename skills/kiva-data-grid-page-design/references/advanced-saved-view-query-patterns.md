@@ -2,20 +2,20 @@
 
 ## Read this when
 
-- You need backend-saved views but do not want `useDocyrusDataGrid` to own row fetching.
+- You need backend-saved views but do not want `useKivaDataGrid` to own row fetching.
 - You want system views plus user-saved views in one selector.
 - You need to debug why a saved view, grouping rule, or paging setting is not reflected in the grid.
-- You need to translate `SavedDataGridView` into a custom Docyrus items query.
+- You need to translate `SavedDataGridView` into a custom Kiva items query.
 
 ## Saved-view ownership model
 
 - `DataGridViewSelect` applies the selected view to the TanStack table when the user clicks a tab or dropdown item.
-- `useDocyrusDataGrid` also reapplies the active view on mount and whenever the active view changes, so the initial view works without extra code.
-- Manual pages using `useDocyrusDataViewSelect` plus `useDataGrid` must still apply the initial active view with `applyViewToTable(table, activeView)`.
+- `useKivaDataGrid` also reapplies the active view on mount and whenever the active view changes, so the initial view works without extra code.
+- Manual pages using `useKivaDataViewSelect` plus `useDataGrid` must still apply the initial active view with `applyViewToTable(table, activeView)`.
 
 ## System views, hidden views, and persistence
 
-`useDocyrusDataViewSelect` supports three useful layers of view state:
+`useKivaDataViewSelect` supports three useful layers of view state:
 
 1. `systemViews`
    - Developer-defined static views.
@@ -62,7 +62,7 @@ const expand = fields
 // Merge saved-view filters with toolbar filter state.
 const viewFilter = activeView?.filterQuery?.rules?.length ? activeView.filterQuery : undefined;
 const toolbarRules = (table.getState().columnFilters ?? [])
-  .map(filter => toServerRule(filter)) // import from @docyrus/ui/components/data-grid/lib/data-grid-server
+  .map(filter => toServerRule(filter)) // import from @kivacore/ui/components/data-grid/lib/data-grid-server
   .filter(Boolean);
 
 let filters;
@@ -102,9 +102,9 @@ Rules to preserve from the built-in hook behavior:
 There are two different conventions:
 
 - Local/manual views can include reserved table columns like `select` and `actions` inside `columnOrder`.
-- Backend Docyrus-saved views only know real data-source field slugs.
+- Backend Kiva-saved views only know real data-source field slugs.
 
-That difference matters when you build a hybrid page. If you manually persist local views, reserved columns are safe. If you round-trip views through Docyrus backend APIs, assume only real field slugs are persisted and prepend reserved UI columns in the page code.
+That difference matters when you build a hybrid page. If you manually persist local views, reserved columns are safe. If you round-trip views through Kiva backend APIs, assume only real field slugs are persisted and prepend reserved UI columns in the page code.
 
 ## Paging ownership
 
@@ -114,7 +114,7 @@ Saved views can carry:
 - `pagingMode`
 - `pageSize`
 
-`useDocyrusDataGrid` reads those values and forwards them into `useDataGrid`, and `gridProps` then carries the resolved paging mode.
+`useKivaDataGrid` reads those values and forwards them into `useDataGrid`, and `gridProps` then carries the resolved paging mode.
 
 If you build the page manually and want the active view to own paging:
 
@@ -139,7 +139,7 @@ Then let users create their own backend-saved views beside them.
 
 ### Hook-owned metadata + app-owned data fetching
 
-Use `useDocyrusDataViewSelect` when you want:
+Use `useKivaDataViewSelect` when you want:
 
 - backend view CRUD
 - field metadata for the filter editor

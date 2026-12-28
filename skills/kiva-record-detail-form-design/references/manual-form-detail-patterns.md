@@ -13,7 +13,7 @@
 'use client';
 
 import { useForm } from '@tanstack/react-form';
-import { DynamicFormField, type IField, type EnumOption } from '@docyrus/ui/components/form-fields';
+import { DynamicFormField, type IField, type EnumOption } from '@kivacore/ui/components/form-fields';
 
 const fields: IField[] = [
   { id: '1', name: 'Full Name', slug: 'full_name', type: 'field-text' },
@@ -55,7 +55,7 @@ Use the specific form-field components directly when you want more explicit impo
 ## Manual read-only detail with `DynamicValue`
 
 ```tsx
-import { DynamicValue } from '@docyrus/ui/components/value-renderers';
+import { DynamicValue } from '@kivacore/ui/components/value-renderers';
 
 function ContactDetail({ fields, record, statusOptions }: {
   fields: IField[];
@@ -81,13 +81,13 @@ function ContactDetail({ fields, record, statusOptions }: {
 
 Use this when the page is read-only or when some fields are intentionally not editable.
 
-## Shared registry pattern with `useDocyrusFieldComponent`
+## Shared registry pattern with `useKivaFieldComponent`
 
 When you need total control, use the registry hook directly instead of writing a per-type switch.
 
 ```tsx
-const FormField = useDocyrusFieldComponent(field.type, 'form-field');
-const Value = useDocyrusFieldComponent(field.type, 'value-renderer');
+const FormField = useKivaFieldComponent(field.type, 'form-field');
+const Value = useKivaFieldComponent(field.type, 'value-renderer');
 
 if (isEditing && FormField) {
   return <FormField field={field} form={form} enumOptions={options} />;
@@ -96,7 +96,7 @@ if (isEditing && FormField) {
 return <Value field={field} value={value} record={record} enumOptions={options} />;
 ```
 
-This is the safest manual pattern because it stays aligned with the Docyrus UI field maps.
+This is the safest manual pattern because it stays aligned with the Kiva UI field maps.
 
 ## When to choose which primitive
 
@@ -104,7 +104,7 @@ This is the safest manual pattern because it stays aligned with the Docyrus UI f
 - specific form-field component: explicit field type, custom props, or smaller import surface.
 - `DynamicValue`: metadata-driven read-only display.
 - specific value renderer: explicit display control for a known field type.
-- `useDocyrusFieldComponent`: custom render orchestration that still stays on the shared registry.
+- `useKivaFieldComponent`: custom render orchestration that still stays on the shared registry.
 
 ## Manual option requirements
 

@@ -58,7 +58,7 @@ The page is meant to fill its container: render it inside a parent with a bounde
 
 ## Attribute pane
 
-The list and the "edit all" modal each wrap their rows in a single `EditableRecordDetail` (`fields`, `record`, `trackChanges`, `onSave`). Inline rows render `<EditableRecordDetailField slug={…} showLabel={false} editHint="progressive" size="sm" />` next to a type icon + field name; the modal renders the same fields with labels. `fieldRenderers[slug]` swaps in a custom editor (gets `{ record, save }` where `save(partialValues)` routes through `onInlineSave`). Only the first `INITIAL_VISIBLE_FIELDS` (4) slugs show until "show N more" expands. For the field system itself, load `docyrus-record-detail-form-design`.
+The list and the "edit all" modal each wrap their rows in a single `EditableRecordDetail` (`fields`, `record`, `trackChanges`, `onSave`). Inline rows render `<EditableRecordDetailField slug={…} showLabel={false} editHint="progressive" size="sm" />` next to a type icon + field name; the modal renders the same fields with labels. `fieldRenderers[slug]` swaps in a custom editor (gets `{ record, save }` where `save(partialValues)` routes through `onInlineSave`). Only the first `INITIAL_VISIBLE_FIELDS` (4) slugs show until "show N more" expands. For the field system itself, load `kiva-record-detail-form-design`.
 
 ## Overflow tab bar
 

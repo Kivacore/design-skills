@@ -38,8 +38,8 @@ Fetch these when you need the full library at once instead of a single component
 
 ## When to also load another skill
 
-- Full **data-grid / record-list pages** (saved views, toolbar, filtering, paging) → `docyrus-data-grid-page-design`.
-- **Record forms / detail / inline-edit** UIs → `docyrus-record-detail-form-design`.
+- Full **data-grid / record-list pages** (saved views, toolbar, filtering, paging) → `kiva-data-grid-page-design`.
+- **Record forms / detail / inline-edit** UIs → `kiva-record-detail-form-design`.
 - **CRM-style two-pane detail pages** → `docyrus-crm-like-detail-page-design`.
 - **Query payloads / API calls** (filters, aggregations, child queries) → `docyrus-api-dev`.
 

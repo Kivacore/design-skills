@@ -1,20 +1,20 @@
 ---
-name: docyrus-record-detail-form-design
-description: Build Docyrus React record forms, detail sheets, inspector panels, and inline-edit record UIs with `useDocyrusFormView`, `DynamicFormField`, `DynamicValue`, `EditableRecordDetail`, `EditableValue`, and value renderers. Use when asked to create or refactor create/edit/view pages, modal or sheet record forms, click-to-edit detail panels, metadata-driven field layouts, manual read-only record summaries, or field-type mapping logic that must choose correctly between form inputs, inline editors, and value-renderer fallbacks.
+name: kiva-record-detail-form-design
+description: Build Kiva React record forms, detail sheets, inspector panels, and inline-edit record UIs with `useKivaFormView`, `DynamicFormField`, `DynamicValue`, `EditableRecordDetail`, `EditableValue`, and value renderers. Use when asked to create or refactor create/edit/view pages, modal or sheet record forms, click-to-edit detail panels, metadata-driven field layouts, manual read-only record summaries, or field-type mapping logic that must choose correctly between form inputs, inline editors, and value-renderer fallbacks.
 ---
 
-# Docyrus Record Detail Form Design
+# Kiva Record Detail Form Design
 
-Build full Docyrus record create, edit, and detail experiences around shared field metadata.
+Build full Kiva record create, edit, and detail experiences around shared field metadata.
 
 ## Choose the build mode
 
-1. **Standard create/edit/view record screen** → use `useDocyrusFormView`.
-   - Best when the page is a normal Docyrus form or detail surface.
+1. **Standard create/edit/view record screen** → use `useKivaFormView`.
+   - Best when the page is a normal Kiva form or detail surface.
    - Handles metadata loading, item loading, option hydration, field rendering, and submit behavior.
    - Read `references/hook-form-view.md`.
 
-2. **Custom manual form or detail layout** → use `DynamicFormField`, `DynamicValue`, or `useDocyrusFieldComponent`.
+2. **Custom manual form or detail layout** → use `DynamicFormField`, `DynamicValue`, or `useKivaFieldComponent`.
    - Best when the page already owns form state, layout, or data fetching.
    - Read `references/manual-form-detail-patterns.md`.
 
@@ -22,7 +22,7 @@ Build full Docyrus record create, edit, and detail experiences around shared fie
    - Best when users should edit a record in place without switching to a full form.
    - Read `references/advanced-inline-edit-and-renderers.md`.
 
-4. **Complex query/schema/API work** → also load `docyrus-api-dev` or `docyrus-app-dev-react`.
+4. **Complex query/schema/API work** → also load `kiva-api-dev` or `kiva-app-dev-react`.
 5. **Field-type mapping or unsupported-field decisions** → read `references/field-type-mapping-and-fallbacks.md`.
 
 ## Default workflow
@@ -36,13 +36,13 @@ Build full Docyrus record create, edit, and detail experiences around shared fie
 
 ## Non-negotiables
 
-- Prefer `useDocyrusFormView` for standard create/edit/view pages.
-- Manual editable layouts should use `DynamicFormField`, specific form-field components, or `useDocyrusFieldComponent(..., 'form-field')`.
-- Manual read-only layouts should use `DynamicValue`, specific value renderers, or `useDocyrusFieldComponent(..., 'value-renderer')`.
+- Prefer `useKivaFormView` for standard create/edit/view pages.
+- Manual editable layouts should use `DynamicFormField`, specific form-field components, or `useKivaFieldComponent(..., 'form-field')`.
+- Manual read-only layouts should use `DynamicValue`, specific value renderers, or `useKivaFieldComponent(..., 'value-renderer')`.
 - Do not invent parallel per-field switch statements when the shared registry already solves the dispatch.
-- `useDocyrusFormView` already keeps form fields, value renderers, and inline detail mode aligned through `useDocyrusFieldComponent`.
-- `clickToEdit` on `useDocyrusFormView` view layouts routes through `EditableRecordDetail`; use it when you want view-first UX with inline saves.
-- Manual Docyrus item fetching must always send `columns`. `useDocyrusFormView` derives them automatically, including companion columns.
+- `useKivaFormView` already keeps form fields, value renderers, and inline detail mode aligned through `useKivaFieldComponent`.
+- `clickToEdit` on `useKivaFormView` view layouts routes through `EditableRecordDetail`; use it when you want view-first UX with inline saves.
+- Manual Kiva item fetching must always send `columns`. `useKivaFormView` derives them automatically, including companion columns.
 - Composite fields can require companion keys on read and write: money, phone, status, avatar, and similar types must stay intact in manual save flows.
 - If a field has no editable component, create-mode UX should usually skip it; edit/view UX should usually fall back to a value renderer unless you have a better explicit design.
 

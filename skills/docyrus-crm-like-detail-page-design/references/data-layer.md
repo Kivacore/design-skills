@@ -145,7 +145,7 @@ const detailFields = useMemo<Array<RecordDetailField>>(
 );
 ```
 
-The enum/relation/user option resolution (`useEnums`, `useRelationFieldOptions`, and merging the record's own current value so a selected-but-not-in-page option still renders) is app-level glue. For how the field components consume these options and the field-type → editor mapping, load `docyrus-record-detail-form-design`.
+The enum/relation/user option resolution (`useEnums`, `useRelationFieldOptions`, and merging the record's own current value so a selected-but-not-in-page option still renders) is app-level glue. For how the field components consume these options and the field-type → editor mapping, load `kiva-record-detail-form-design`.
 
 ## Flattening the record
 

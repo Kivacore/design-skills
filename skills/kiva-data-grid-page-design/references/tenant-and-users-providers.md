@@ -1,41 +1,41 @@
 # Tenant Preferences and Shared Users Providers
 
-`useDocyrusDataGrid` consumes two tenant-scoped inputs that should be sourced from app-level providers, not refetched per page:
+`useKivaDataGrid` consumes two tenant-scoped inputs that should be sourced from app-level providers, not refetched per page:
 
 - **Tenant preferences** → drives date / datetime / number formatting so date and money cells respect regional settings.
 - **Shared users list** → seeds `field-userSelect` / `field-userMultiSelect` cell options so avatar + name render instantly without per-row fetches.
 
 Both should be set up **once** at app boot and re-used everywhere.
 
-## Tenant preferences — preferred: `<DocyrusTenantProvider>`
+## Tenant preferences — preferred: `<KivaTenantProvider>`
 
 The package ships a built-in provider that fetches `/v1/tenant/preferences`, normalizes the envelope, and installs `<DateFormatProvider>` + `<NumberFormatProvider>` underneath. Mount it once near the app root:
 
 ```tsx
-import { DocyrusTenantProvider } from '@docyrus/ui/library/hooks/use-docyrus-tenant';
-import { useDocyrusAuth } from '@docyrus/signin';
+import { KivaTenantProvider } from '@kivacore/ui/library/hooks/use-kiva-tenant';
+import { useKivaAuth } from '@kivacore/signin';
 
 function TenantBoundary({ children }: { children: React.ReactNode }) {
-  const { client, status, user } = useDocyrusAuth();
+  const { client, status, user } = useKivaAuth();
 
   return (
-    <DocyrusTenantProvider
+    <KivaTenantProvider
       client={client}
       enabled={status === 'authenticated'}
       userTimezone={(user as { timeZone?: { id?: string } } | null)?.timeZone?.id}>
       {children}
-    </DocyrusTenantProvider>
+    </KivaTenantProvider>
   );
 }
 ```
 
-With this mounted, **`useDocyrusDataGrid` auto-reads the formatters from context** (`useDateFormat()` / `useNumberFormat()`) and wires `DateCell` / `DateTimeCell` / `NumberCell` family automatically — you do **not** pass `formatDate` / `formatDateTime` / `formatNumber` props per page. Explicit props still win when you need to override the provider for one grid.
+With this mounted, **`useKivaDataGrid` auto-reads the formatters from context** (`useDateFormat()` / `useNumberFormat()`) and wires `DateCell` / `DateTimeCell` / `NumberCell` family automatically — you do **not** pass `formatDate` / `formatDateTime` / `formatNumber` props per page. Explicit props still win when you need to override the provider for one grid.
 
-`useDocyrusTenant()` is a read-only hook returning `{ preferences, dateUtils, numberUtils, isLoading }` for ad-hoc access (chart axes, custom headers, side panels). `normalizeTenantPreferences(envelope)` is exported standalone for apps building their own provider stack.
+`useKivaTenant()` is a read-only hook returning `{ preferences, dateUtils, numberUtils, isLoading }` for ad-hoc access (chart axes, custom headers, side panels). `normalizeTenantPreferences(envelope)` is exported standalone for apps building their own provider stack.
 
 ## Tenant preferences — manual provider (legacy / custom)
 
-If you can't adopt `<DocyrusTenantProvider>` (e.g. you bridge tenant data into a pre-existing context), build the formatters yourself and pass them as explicit props. Source the utilities from `@docyrus/app-utils`:
+If you can't adopt `<KivaTenantProvider>` (e.g. you bridge tenant data into a pre-existing context), build the formatters yourself and pass them as explicit props. Source the utilities from `@kivacore/app-utils`:
 
 ```ts
 import {
@@ -45,7 +45,7 @@ import {
   type DateUtils,
   type NumberUtils,
   type TenantPreferences
-} from '@docyrus/app-utils';
+} from '@kivacore/app-utils';
 ```
 
 ### Provider shape
@@ -57,7 +57,7 @@ import {
   createContext, useContext, useMemo, type ReactNode
 } from 'react';
 
-import { useDocyrusAuth } from '@docyrus/signin';
+import { useKivaAuth } from '@kivacore/signin';
 import { useQuery } from '@tanstack/react-query';
 
 interface TenantContextValue {
@@ -75,7 +75,7 @@ const TenantContext = createContext<TenantContextValue>({
 });
 
 export function TenantProvider({ children }: { children: ReactNode }) {
-  const { client, status, user } = useDocyrusAuth();
+  const { client, status, user } = useKivaAuth();
   const userTimezone = (user as { timeZone?: { id?: string } } | null)?.timeZone?.id;
 
   const query = useQuery<TenantPreferences>({
@@ -166,7 +166,7 @@ If the consuming app uses different conventions (e.g. always show a currency sym
 
 ## Shared users provider
 
-`useDocyrusDataGrid` accepts `users: ReadonlyArray<CellUserOption>` (`{ value, label, avatarUrl?, initials? }`). Populate it from `/v1/users`:
+`useKivaDataGrid` accepts `users: ReadonlyArray<CellUserOption>` (`{ value, label, avatarUrl?, initials? }`). Populate it from `/v1/users`:
 
 ```tsx
 'use client';
@@ -175,10 +175,10 @@ import {
   createContext, useContext, useMemo, type ReactNode
 } from 'react';
 
-import { useDocyrusAuth } from '@docyrus/signin';
+import { useKivaAuth } from '@kivacore/signin';
 import { useQuery } from '@tanstack/react-query';
 
-import { type CellUserOption } from '@docyrus/ui/components/data-grid';
+import { type CellUserOption } from '@kivacore/ui/components/data-grid';
 
 interface UserRecord {
   id: string;
@@ -217,7 +217,7 @@ function toUserOption(record: UserRecord): CellUserOption | null {
 }
 
 export function UsersProvider({ children }: { children: ReactNode }) {
-  const { client, status } = useDocyrusAuth();
+  const { client, status } = useKivaAuth();
 
   const query = useQuery<Array<UserRecord>>({
     queryKey: ['users', 'all'],
@@ -252,27 +252,27 @@ export function useUsers() {
 
 ### User record field name fallbacks
 
-The Docyrus `/v1/users` API returns `firstname` / `lastname` (lowercase, no separator) plus `email` and `photo`. The provider also accepts the common camelCase / snake_case aliases as fallbacks so the same code works against tenants that have customized the user schema.
+The Kiva `/v1/users` API returns `firstname` / `lastname` (lowercase, no separator) plus `email` and `photo`. The provider also accepts the common camelCase / snake_case aliases as fallbacks so the same code works against tenants that have customized the user schema.
 
 ## Wiring providers into the app shell
 
-Place the providers inside the auth + query providers and outside the routes. Prefer the built-in `<DocyrusTenantProvider>`:
+Place the providers inside the auth + query providers and outside the routes. Prefer the built-in `<KivaTenantProvider>`:
 
 ```tsx
 <AuthProvider>
   <QueryProvider>
     <DevtoolsProvider>
-      <DocyrusTenantProvider client={client} enabled={authReady} userTimezone={tz}>
+      <KivaTenantProvider client={client} enabled={authReady} userTimezone={tz}>
         <UsersProvider>
           <Routes>{/* ... */}</Routes>
         </UsersProvider>
-      </DocyrusTenantProvider>
+      </KivaTenantProvider>
     </DevtoolsProvider>
   </QueryProvider>
 </AuthProvider>
 ```
 
-(Swap `<DocyrusTenantProvider>` for the manual `<TenantProvider>` above only if you can't adopt the built-in one.)
+(Swap `<KivaTenantProvider>` for the manual `<TenantProvider>` above only if you can't adopt the built-in one.)
 
 Order matters:
 
@@ -282,12 +282,12 @@ Order matters:
 
 ## Wiring providers into a grid page
 
-With `<DocyrusTenantProvider>` mounted, the page only needs to pass `users` — the formatters resolve from context:
+With `<KivaTenantProvider>` mounted, the page only needs to pass `users` — the formatters resolve from context:
 
 ```tsx
 const { users } = useUsers();
 
-const { table, gridProps, toolbar } = useDocyrusDataGrid<Row>({
+const { table, gridProps, toolbar } = useKivaDataGrid<Row>({
   client,
   appSlug,
   dataSourceSlug,
@@ -310,7 +310,7 @@ The grid hook routes:
 
 ## Debug checklist
 
-- **Dates / numbers showing as raw values?** The tenant query likely failed or hasn't resolved, or no tenant provider is mounted. Check `useDocyrusTenant().isLoading` (or `useTenant().isLoading` for the manual provider) and the network tab for `/v1/tenant/preferences`. Without any provider the cells fall back to their own locale defaults, not tenant settings.
-- **User cells show "Unassigned" instead of names?** Either `users` wasn't passed in, or the row's user payload didn't expand. Verify `useDocyrusDataGrid` sees both the global `users` list (via context) and that the user column slug appears in `expand` (auto-added; check `resolvedListParams.expand`).
+- **Dates / numbers showing as raw values?** The tenant query likely failed or hasn't resolved, or no tenant provider is mounted. Check `useKivaTenant().isLoading` (or `useTenant().isLoading` for the manual provider) and the network tab for `/v1/tenant/preferences`. Without any provider the cells fall back to their own locale defaults, not tenant settings.
+- **User cells show "Unassigned" instead of names?** Either `users` wasn't passed in, or the row's user payload didn't expand. Verify `useKivaDataGrid` sees both the global `users` list (via context) and that the user column slug appears in `expand` (auto-added; check `resolvedListParams.expand`).
 - **Currency shows "1.234,50 USD" but you wanted "$1,234.50"?** Customize the `formatNumber` wrapper for that variant. The default is locale-formatted number + currency code suffix.
 - **Avatars missing?** The provider reads `photo` first, then `avatar_url` / `avatarUrl` / `profile_image_url` / `profileImageUrl`. Confirm the API returns one of those fields.

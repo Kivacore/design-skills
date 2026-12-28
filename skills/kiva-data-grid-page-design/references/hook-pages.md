@@ -1,9 +1,9 @@
-# Hook-first Docyrus DataGrid Pages
+# Hook-first Kiva DataGrid Pages
 
 ## Use this path when
 
-- The page is a normal Docyrus records/index page.
-- Rows come from a Docyrus items endpoint or a generated collection hook.
+- The page is a normal Kiva records/index page.
+- Rows come from a Kiva items endpoint or a generated collection hook.
 - Saved views should drive visible columns, sorting, filters, grouping, paging, and toolbar state.
 - You want the fastest path to a production page.
 
@@ -14,26 +14,26 @@
 
 import { useMemo } from 'react';
 
-import { useDocyrusAuth } from '@docyrus/signin';
+import { useKivaAuth } from '@kivacore/signin';
 import {
   DataGrid,
   getDataGridActionsColumn,
   type ColumnDef
-} from '@docyrus/ui/components/data-grid';
-import { useDocyrusDataGrid } from '@docyrus/ui/library/hooks/use-docyrus-data-grid';
-import { Button } from '@docyrus/ui/primitives/ui/button';
+} from '@kivacore/ui/components/data-grid';
+import { useKivaDataGrid } from '@kivacore/ui/library/hooks/use-kiva-data-grid';
+import { Button } from '@kivacore/ui/primitives/ui/button';
 
 type OrganizationRow = { id: string; name?: string };
 
 export function OrganizationsPage() {
-  const { client } = useDocyrusAuth();
+  const { client } = useKivaAuth();
 
   if (!client) return null;
 
   return <OrganizationsPageInner client={client} />;
 }
 
-function OrganizationsPageInner({ client }: { client: NonNullable<ReturnType<typeof useDocyrusAuth>['client']> }) {
+function OrganizationsPageInner({ client }: { client: NonNullable<ReturnType<typeof useKivaAuth>['client']> }) {
   const actionsColumn = useMemo<ColumnDef<OrganizationRow>>(
     () => getDataGridActionsColumn<OrganizationRow>({
       cell: ({ row }) => (
@@ -48,8 +48,8 @@ function OrganizationsPageInner({ client }: { client: NonNullable<ReturnType<typ
   const { users } = useUsers();
 
   // Date / datetime / number formatters are read automatically from
-  // <DocyrusTenantProvider> context — no formatter props needed here.
-  const { table, gridProps, toolbar, resolvedListParams } = useDocyrusDataGrid<OrganizationRow>({
+  // <KivaTenantProvider> context — no formatter props needed here.
+  const { table, gridProps, toolbar, resolvedListParams } = useKivaDataGrid<OrganizationRow>({
     client,
     appSlug: 'crm',
     dataSourceSlug: 'organization',
@@ -70,14 +70,14 @@ function OrganizationsPageInner({ client }: { client: NonNullable<ReturnType<typ
 }
 ```
 
-If a generated collection already exists, pass `collection` to `useDocyrusDataGrid` and let the hook call `collection.list(resolvedListParams)` instead of the direct items endpoint.
+If a generated collection already exists, pass `collection` to `useKivaDataGrid` and let the hook call `collection.list(resolvedListParams)` instead of the direct items endpoint.
 
 ### Page shell with `vertical-tabs` view picker
 
 When `viewSelectVariant === 'vertical-tabs'`, render `sidePanel` to the left of the grid:
 
 ```tsx
-const { table, gridProps, toolbar, sidePanel } = useDocyrusDataGrid<Row>({
+const { table, gridProps, toolbar, sidePanel } = useKivaDataGrid<Row>({
   client, appSlug, dataSourceSlug,
   viewSelectVariant: 'vertical-tabs'
 });
@@ -110,7 +110,7 @@ Use `onReload` when you use `data` mode, because the hook cannot refetch rows on
 ### Columns and toolbar
 
 - `actionsColumn`: add per-row actions right after the select column.
-- `extraColumns`: prepend custom columns before metadata-generated Docyrus fields.
+- `extraColumns`: prepend custom columns before metadata-generated Kiva fields.
 - `mapColumn`: override or skip generated field columns (`(field, defaultColumn) => ColumnDef | null`).
 - `defaultRowGroupingColumn`: seed a default grouping for views that do not define one.
 - `systemViews`: add static developer-defined views before saved backend views.
@@ -151,7 +151,7 @@ Use `onReload` when you use `data` mode, because the hook cannot refetch rows on
 - `enableServerExportMenu` (default `true`): toolbar export dropdown that pulls all rows matching the active view's filters/keyword from `POST /v1/edge/run/query-export`.
 - `serverExportLimit` (default `10000`): row cap forwarded to the server export endpoint.
 - `serverExportExcludedFieldTypes`: field types to skip when picking export columns. Defaults to virtual / non-stored types like `field-action`.
-- `serverExportExcludedSlugs`: field slugs to skip when picking export columns. Defaults to internal metadata columns mirroring the legacy Vue exporter (`data`, `document`, `parent_data_source_id`, `parent_record_id`, `icon`, `color`, `mentions`, `followers`, `type`, `tenant_view_id`, `tenant_data_source_id`, `sort_order`, `editor_view_id`).
+- `serverExportExcludedSlugs`: field slugs to skip when picking export columns. Defaults to internal metadata columns mirroring the legacy Vue exporter (`data`, `document`, `parent_data_source_id`, `parent_record_id`, `icon`, `color`, `followers`, `type`, `tenant_view_id`, `tenant_data_source_id`, `sort_order`, `editor_view_id`).
 - `exportColumns` (default `'visible'`): `'visible'` uses the table's currently-visible columns; `'all'` includes every data-source field; an explicit `Array<string>` of slugs picks specific fields in order.
 - `exportFileName`: file name (without extension) for exports. Defaults to `dataSourceSlug`.
 
@@ -161,22 +161,22 @@ Use `onReload` when you use `data` mode, because the hook cannot refetch rows on
 
 ### Tenant-aware formatters
 
-**Preferred:** mount `<DocyrusTenantProvider>` once near the app root. The hook then reads `useDateFormat()` / `useNumberFormat()` from context and wires `DateCell`, `DateTimeCell`, and the `NumberCell` family automatically — **no formatter props needed per page**. See `tenant-and-users-providers.md`.
+**Preferred:** mount `<KivaTenantProvider>` once near the app root. The hook then reads `useDateFormat()` / `useNumberFormat()` from context and wires `DateCell`, `DateTimeCell`, and the `NumberCell` family automatically — **no formatter props needed per page**. See `tenant-and-users-providers.md`.
 
-The explicit props below still exist and **win over context** when supplied. Use them only to override the provider for a single grid (or in apps that haven't adopted `<DocyrusTenantProvider>` yet):
+The explicit props below still exist and **win over context** when supplied. Use them only to override the provider for a single grid (or in apps that haven't adopted `<KivaTenantProvider>` yet):
 
 - `formatDate?: (value) => string` — wired into `DateCell` display.
 - `formatDateTime?: (value) => string` — wired into `DateTimeCell` display.
 - `formatNumber?: (value, opts?: { variant?: 'number' | 'currency' | 'percent'; currency?: string }) => string` — wired into `NumberCell` / `CurrencyCell` / `PercentCell` display.
 
-When set explicitly, build these from `@docyrus/app-utils` (`createDateUtils` + `createNumberUtils` over `getTenantPreferences`).
+When set explicitly, build these from `@kivacore/app-utils` (`createDateUtils` + `createNumberUtils` over `getTenantPreferences`).
 
 ### Shared users list
 
 - `users?: ReadonlyArray<CellUserOption>` — seeds the static option list for `field-userSelect` and `field-userMultiSelect` cells.
   - When supplied, those cells render avatars + labels from this list immediately.
   - When not supplied, cells fall back to the row's expanded `{ id, name, photo }` payload (which is why the auto-expand for reference fields matters — see below).
-  - Type with `import { type CellUserOption } from '@docyrus/ui/components/data-grid'`.
+  - Type with `import { type CellUserOption } from '@kivacore/ui/components/data-grid'`.
 
 ## How backend query params are derived
 
@@ -210,7 +210,7 @@ The hook's toolbar wires the filter menu so it pulls live data from the backend 
 
 ## Reserved columns
 
-`useDocyrusDataGrid` always:
+`useKivaDataGrid` always:
 
 - Re-prepends `select` and `actions` to the column order after a saved view is applied (saved views only know real field slugs).
 - Pins both reserved columns to the left so they stay visible during horizontal scroll.
@@ -236,21 +236,21 @@ Use `mapColumn` only when you need to override these defaults.
 
 ## Hook result
 
-`useDocyrusDataGrid<TData>` returns:
+`useKivaDataGrid<TData>` returns:
 
 - `table` — TanStack Table instance. Pass to `<DataGrid>` and any toolbar building blocks.
 - `gridProps` — spread onto `<DataGrid table={table} {...gridProps} />`. Includes `actions: Array<DataGridAction<TData>>` so the floating selection bar lights up automatically when `bulkActions` are enabled, plus `isReloading` (true during a background refetch).
 - `toolbar` — pre-wired toolbar `ReactNode` ready to render above the grid. Pivot filter strips (when `pivotFilters` is set) stack at the top of this element automatically.
 - `selectedRows: Array<TData>` / `selectedRowCount: number` — **reactive** current selection. Reading these in a parent's render re-renders on selection change, so a page header can show a contextual bulk-action button without `useEffect`/ref glue.
-- `formViewProps: DocyrusDataGridFormViewProps` — spread into `useDocyrusFormView({ client, appSlug, dataSourceSlug, ...formViewProps })` to render the active view's bound record form (or a single-column fallback). Also exposes `activeViewFormId` / `activeViewForm`. See `advanced-grid-features.md`.
+- `formViewProps: KivaDataGridFormViewProps` — spread into `useKivaFormView({ client, appSlug, dataSourceSlug, ...formViewProps })` to render the active view's bound record form (or a single-column fallback). Also exposes `activeViewFormId` / `activeViewForm`. See `advanced-grid-features.md`.
 - `sidePanel` — pre-wired side panel `ReactNode`. `null` for `'horizontal-tabs'` and `'dropdown'` view variants. When `viewSelectVariant === 'vertical-tabs'`, it returns a `<DataGridSidePanel>` containing the vertical view picker — render it to the left of `<DataGrid>` (e.g. inside a flex row).
 - `sideFilters` — pre-wired side-panel filter rail `ReactNode`. `null` when `enableSideFilters` is `false`. Render to the left of `<DataGrid>`. Paired with `sideFiltersExpanded` / `setSideFiltersExpanded` / `sideFiltersQuery`. See `advanced-grid-features.md`.
-- `pivotFiltersStrip` — the interactive `<DocyrusPivotFilterGroup>` element (same one the toolbar mounts), or `null`. `pivotFilterRule` is the current AND-combined rule (already merged into the query). See `advanced-grid-features.md`.
+- `pivotFiltersStrip` — the interactive `<KivaPivotFilterGroup>` element (same one the toolbar mounts), or `null`. `pivotFilterRule` is the current AND-combined rule (already merged into the query). See `advanced-grid-features.md`.
 - `items: Array<TData>` — resolved rows from `data`, `collection.list()`, or the direct items fetch.
-- `resolvedListParams: DocyrusDataGridListParams` — final params sent to the backend (after merging view state, search, and `listParams`). Use for export/analytics/copy-query.
+- `resolvedListParams: KivaDataGridListParams` — final params sent to the backend (after merging view state, search, and `listParams`). Use for export/analytics/copy-query.
 - `pagingMode: 'standard' | 'virtual-scroll' | undefined` — resolved paging mode for the active view. Pass to `<DataGrid pagingMode>` so the standard footer renders only when the view enables it.
 - `reload: () => void` — triggers `refetch()` (data source + views + items) and the optional `onReload` callback.
-- Plus everything from `useDocyrusDataViewSelect`: `views`, `fields`, `dataSource`, `activeViewId`, `setActiveViewId`, `isLoading`, `error`, `refetch`, and `gridViewSelectProps` (exposed so downstream composer hooks can render their own `DataGridViewSelect`).
+- Plus everything from `useKivaDataViewSelect`: `views`, `fields`, `dataSource`, `activeViewId`, `setActiveViewId`, `isLoading`, `error`, `refetch`, and `gridViewSelectProps` (exposed so downstream composer hooks can render their own `DataGridViewSelect`).
 
 ## Important behavior
 
@@ -262,6 +262,6 @@ Use `mapColumn` only when you need to override these defaults.
 
 ## Default recommendation
 
-If the page is a CRUD-style Docyrus list page, start here first. Drop to manual composition only when the toolbar, saved-view lifecycle, or row fetching needs to diverge from the standard behavior.
+If the page is a CRUD-style Kiva list page, start here first. Drop to manual composition only when the toolbar, saved-view lifecycle, or row fetching needs to diverge from the standard behavior.
 
 For system views, hidden views, paging ownership, or translating active views into a custom query pipeline, also read `advanced-saved-view-query-patterns.md`.

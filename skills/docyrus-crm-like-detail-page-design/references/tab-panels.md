@@ -117,7 +117,7 @@ interface FileAttachmentPanelProps {
 Two options:
 
 1. **Lightweight custom table** (what the reference CRM page uses) — a simple search `Input` + mapped rows of `Button`s, taking `{ items, isLoading, emptyLabel, onOpen…, onAdd… }`. Best for compact, action-oriented lists (contacts with email/call/sms buttons, deals, subsidiaries). Build per related type; keep row actions (`onOpenContact`, `onEmail`, `onCall`) as props so the page owns navigation.
-2. **Full `DataGrid` / `useDocyrusDataGrid`** — when the tab needs sorting, filtering, saved views, or many columns. Render inside a `bare: true` tab. Load the `docyrus-data-grid-page-design` skill.
+2. **Full `DataGrid` / `useDocyrusDataGrid`** — when the tab needs sorting, filtering, saved views, or many columns. Render inside a `bare: true` tab. Load the `kiva-data-grid-page-design` skill.
 
 Either way, the data comes from the related-list query (see `data-layer.md`); the table is presentational.
 

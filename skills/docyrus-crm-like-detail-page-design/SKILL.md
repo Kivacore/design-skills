@@ -33,11 +33,11 @@ Component source: installed into a consuming app at `@/components/docyrus/<name>
 ## Non-negotiables
 
 - **Single record, two panes.** Left = inline-editable attributes (always visible); right = tabs. Do not stack everything in one scrolling column.
-- **One `EditableRecordDetail` context wraps the attribute list.** Inline rows AND the "edit all" modal each mount their own `EditableRecordDetail` (with `trackChanges` + `onSave`); individual rows are `EditableRecordDetailField slug=…`. Never wire per-field save handlers by hand — the context batches changes. For the inline-edit field system itself, load the `docyrus-record-detail-form-design` skill.
+- **One `EditableRecordDetail` context wraps the attribute list.** Inline rows AND the "edit all" modal each mount their own `EditableRecordDetail` (with `trackChanges` + `onSave`); individual rows are `EditableRecordDetailField slug=…`. Never wire per-field save handlers by hand — the context batches changes. For the inline-edit field system itself, load the `kiva-record-detail-form-design` skill.
 - **Remount editors on refetch.** Key the editor by a record-version counter that bumps when the `record` reference changes, so a save → invalidate → refetch reflects fresh values without disrupting an in-progress edit. (The starter shell's `useRecordVersion` does this.)
 - **Flatten the record before the shell.** Relation/enum/user values arrive as `{ id, name }` objects; the inline editors expect scalar ids. Map them to ids (keep a `*_name` alongside if a custom renderer needs the label).
 - **Related lists query the back-reference.** Each related list is its own query filtered `{ field: '<relationSlug>', operator: 'eq', value: recordId }` with `fullCount: true`, `expand` for its own reference columns, and `placeholderData: keepPreviousData`. Drive each tab's `count` from the fetched length.
-- **Always send `columns`** on every Docyrus fetch, and add reference columns to `expand`. See the `docyrus-data-grid-page-design` and `docyrus-api-dev` skills for query shape.
+- **Always send `columns`** on every Docyrus fetch, and add reference columns to `expand`. See the `kiva-data-grid-page-design` and `docyrus-api-dev` skills for query shape.
 - **Tabs are data-driven and conditional.** Build the `tabs` array with `useMemo`; append optional tabs (subsidiaries, partner customers) only when their data exists. Use `bare: true` for tabs whose body manages its own scroll (tables/grids).
 - **Empty/coming-soon states use `RecordTabPlaceholder`**, not blank panels.
 
@@ -50,6 +50,6 @@ Component source: installed into a consuming app at `@/components/docyrus/<name>
 
 ## Related skills
 
-- `docyrus-record-detail-form-design` — the inline-edit field system (`EditableRecordDetail`, `EditableValue`, `DynamicFormField`) and field-type mapping. Load it when working on the attribute panel internals or custom field renderers.
-- `docyrus-data-grid-page-design` — use `DataGrid` / `useDocyrusDataGrid` when a related-records tab needs full grid features (sort/filter/saved views) instead of a lightweight list.
+- `kiva-record-detail-form-design` — the inline-edit field system (`EditableRecordDetail`, `EditableValue`, `DynamicFormField`) and field-type mapping. Load it when working on the attribute panel internals or custom field renderers.
+- `kiva-data-grid-page-design` — use `DataGrid` / `useDocyrusDataGrid` when a related-records tab needs full grid features (sort/filter/saved views) instead of a lightweight list.
 - `docyrus-api-dev` — query payload shape (`columns`, `filters`, `expand`, `orderBy`, `fullCount`) for the per-entity fetches.

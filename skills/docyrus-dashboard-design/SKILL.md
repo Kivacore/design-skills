@@ -171,7 +171,7 @@ Layouts: `{ type: 'grid', columns, maxCardWidth?, gap? }` · `{ type: 'flex', be
 
 - **`bklit-ui`** — the authoritative chart skill. Defer to it for all chart composition, theming, animation, tooltips, and the registry setup. This skill only mandates *that* you use Bklit and points you there.
 - **`docyrus-app-dev-react`** — app architecture, auth, collections, queries, formatting. Use it for the data layer that feeds these dashboards. This skill overrides only its chart/card/stat component choices for dashboard surfaces.
-- **`docyrus-data-grid-page-design`** — for the table/list parts of a screen (a dashboard often pairs a KPI strip + charts on top with a grid below).
+- **`kiva-data-grid-page-design`** — for the table/list parts of a screen (a dashboard often pairs a KPI strip + charts on top with a grid below).
 
 ## References
 

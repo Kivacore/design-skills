@@ -58,7 +58,7 @@ function Dashboard() {
         </AwesomeCard>
       </div>
 
-      {/* 3 — Tables/detail below (see docyrus-data-grid-page-design) */}
+      {/* 3 — Tables/detail below (see kiva-data-grid-page-design) */}
     </div>
   );
 }

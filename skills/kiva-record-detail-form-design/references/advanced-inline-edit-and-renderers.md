@@ -15,7 +15,7 @@ Use `EditableRecordDetail` when the whole record should be displayed as a detail
 import {
   EditableRecordDetail,
   EditableRecordDetailField
-} from '@docyrus/ui/components/editable-record-detail';
+} from '@kivacore/ui/components/editable-record-detail';
 
 <EditableRecordDetail
   fields={fields}
@@ -66,7 +66,7 @@ This is the right primitive for compact inline edits inside cards, summaries, or
 - popover types keep edit mode stable while focus moves into portaled content
 - read-only types stay display-only
 
-That is why `useDocyrusFieldComponent(..., 'editable-value')` always returns `EditableValue` instead of a field-type-specific component.
+That is why `useKivaFieldComponent(..., 'editable-value')` always returns `EditableValue` instead of a field-type-specific component.
 
 ## Companion fields matter
 
@@ -102,13 +102,13 @@ Value renderers are not just pretty labels. They understand field semantics:
 - `RelationValue` renders relationship display values
 - `RichTextValue` and `DocEditorValue` display stored rich content safely
 
-Prefer the value renderer over custom text formatting whenever you are showing a Docyrus field type in read-only mode.
+Prefer the value renderer over custom text formatting whenever you are showing a Kiva field type in read-only mode.
 
 For the pure field-type dispatch matrix and unsupported-field defaults, also read `field-type-mapping-and-fallbacks.md`.
 
 ## Shared maps are the source of truth
 
-The safest advanced pattern is to stay on the shared registries exposed by `useDocyrusFieldComponent`:
+The safest advanced pattern is to stay on the shared registries exposed by `useKivaFieldComponent`:
 
 - `FORM_FIELD_MAP`
 - `VALUE_RENDERER_MAP`
@@ -127,7 +127,7 @@ That keeps forms, detail views, data-grid cells, and inline editing behavior ali
 
 ### Hook-first detail page with selective inline editing
 
-- outer data workflow: `useDocyrusFormView`
+- outer data workflow: `useKivaFormView`
 - default layout: `renderLayout()` in `view` mode
 - inline edit UX: `clickToEdit: true`
 
@@ -137,4 +137,4 @@ That keeps forms, detail views, data-grid cells, and inline editing behavior ali
 - **Inline save loses currency/country/status metadata?** You forgot companion-field handling.
 - **Renderer shows weak output?** Check whether `record` or `enumOptions` is incomplete.
 - **Detail page edits but does not show change state?** Enable `trackChanges` and wire changed-state inputs correctly.
-- **Custom manual switch statement is drifting from Docyrus UI behavior?** Replace it with `useDocyrusFieldComponent`, `DynamicFormField`, or `DynamicValue`.
+- **Custom manual switch statement is drifting from Kiva UI behavior?** Replace it with `useKivaFieldComponent`, `DynamicFormField`, or `DynamicValue`.
