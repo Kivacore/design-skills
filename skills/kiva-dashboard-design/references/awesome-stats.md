@@ -1,10 +1,10 @@
 # AwesomeStats Reference
 
-`AwesomeStats` is the **mandatory component for every set of stat / KPI / metric cards** in Docyrus dashboards. Pass it a data array (`items`) and a `layout`; it renders the whole set — with comparison deltas, built-in mini-charts, `Intl.NumberFormat` value formatting, drag-and-drop reordering, per-card menus, and grid / flex / tabs layouts.
+`AwesomeStats` is the **mandatory component for every set of stat / KPI / metric cards** in Kiva dashboards. Pass it a data array (`items`) and a `layout`; it renders the whole set — with comparison deltas, built-in mini-charts, `Intl.NumberFormat` value formatting, drag-and-drop reordering, per-card menus, and grid / flex / tabs layouts.
 
-- **Install:** `pnpm dlx @docyrus/cli add @docyrus/ui-awesome-stats`
-- **Import:** `@docyrus/ui/components/awesome-stats` (package consumer). In CLI-installed Docyrus apps the source lands at `@/components/docyrus/awesome-stats` — use whichever resolves in the target project.
-- **Docs:** `https://alpha-ui.docy.app/docs/web/components/awesome-stats/llms.txt`
+- **Install:** `pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-stats`
+- **Import:** `@kivacore/ui/components/awesome-stats` (package consumer). In CLI-installed Kiva apps the source lands at `@/components/kiva/awesome-stats` — use whichever resolves in the target project.
+- **Docs:** `https://ui.kivacore.com/docs/web/components/awesome-stats/llms.txt`
 
 ## `AwesomeStatsProps`
 
@@ -42,7 +42,7 @@
 | `eyebrow` | `ReactNode` | Small uppercase label above the title (e.g. currency code) |
 | `title` | `ReactNode` | Metric name |
 | `subtitle` | `ReactNode` | Secondary line |
-| `icon` | `ReactNode \| string` | `DocyrusIcon` name string (e.g. `'fal sack-dollar'`) or a node |
+| `icon` | `ReactNode \| string` | `KivaIcon` name string (e.g. `'fal sack-dollar'`) or a node |
 | `color` | `string` | Accent color token/name (e.g. `'emerald'`) for the icon chip |
 | `value` | `number` | The numeric value |
 | `format` | `AwesomeStatValueFormat` | Intl-based formatting (see below) |
@@ -68,7 +68,7 @@
 }
 ```
 
-Prefer driving `locale` / `currency` / fraction digits from tenant preferences (`@docyrus/app-utils`) instead of hardcoding.
+Prefer driving `locale` / `currency` / fraction digits from tenant preferences (`@kivacore/app-utils`) instead of hardcoding.
 
 ### `AwesomeStatComparison`
 
@@ -99,8 +99,8 @@ These are the small in-card trend visuals. The **page's primary, full-size chart
 ## Full example
 
 ```tsx
-import { AwesomeStats } from '@/components/docyrus/awesome-stats';
-import type { AwesomeStatItem } from '@/components/docyrus/awesome-stats';
+import { AwesomeStats } from '@/components/kiva/awesome-stats';
+import type { AwesomeStatItem } from '@/components/kiva/awesome-stats';
 
 const items: AwesomeStatItem[] = currencies.map((c) => ({
   id: `revenue-${c.code}`,
@@ -130,7 +130,7 @@ const items: AwesomeStatItem[] = currencies.map((c) => ({
 - **Top-of-page KPI strip:** `layout={{ type: 'flex', behavior: 'scroll', cardWidth: 280, gap: '0.75rem' }}`.
 - **Fixed KPI board:** `layout={{ type: 'grid', columns: 4, gap: '1rem' }}`.
 - **One headline metric with detail on tabs:** `layout={{ type: 'tabs' }}`.
-- **User-reorderable dashboard:** `sortable` + persist via `onItemsOrderChange` (e.g. into `UserAppConfig` from `@docyrus/app-utils`).
+- **User-reorderable dashboard:** `sortable` + persist via `onItemsOrderChange` (e.g. into `UserAppConfig` from `@kivacore/app-utils`).
 - **Click-through to detail:** `onItemClick={(item) => navigate(...)}` (or per-item `onClick`); set `clickTarget="title"` to make only the title clickable.
 
 ```tsx

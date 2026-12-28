@@ -1,10 +1,10 @@
 # AwesomeCard Reference
 
-`AwesomeCard` is the **mandatory wrapper for every dashboard card/panel** in Docyrus dashboards. It renders a card with a hatched/patterned header strip and an inset, bordered content area — ideal for metrics, charts, lists, and grouped content.
+`AwesomeCard` is the **mandatory wrapper for every dashboard card/panel** in Kiva dashboards. It renders a card with a hatched/patterned header strip and an inset, bordered content area — ideal for metrics, charts, lists, and grouped content.
 
-- **Install:** `pnpm dlx @docyrus/cli add @docyrus/ui-awesome-card`
-- **Import:** `@docyrus/ui/components/awesome-card` (package consumer). In CLI-installed Docyrus apps the source lands at `@/components/docyrus/awesome-card` — use whichever resolves in the target project.
-- **Docs:** `https://alpha-ui.docy.app/docs/web/components/awesome-card/llms.txt`
+- **Install:** `pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-card`
+- **Import:** `@kivacore/ui/components/awesome-card` (package consumer). In CLI-installed Kiva apps the source lands at `@/components/kiva/awesome-card` — use whichever resolves in the target project.
+- **Docs:** `https://ui.kivacore.com/docs/web/components/awesome-card/llms.txt`
 
 ## Exports
 
@@ -68,7 +68,7 @@ Honors `prefers-reduced-motion`; expanded cards close on outside click, `Escape`
 <AwesomeCard patternStyle="dots">
   <AwesomeCardHeader>
     <AwesomeCardTitle>Revenue Trend</AwesomeCardTitle>
-    <AwesomeCardIcon><DocyrusIcon icon="fas chart-area" /></AwesomeCardIcon>
+    <AwesomeCardIcon><KivaIcon icon="fas chart-area" /></AwesomeCardIcon>
   </AwesomeCardHeader>
   <AwesomeCardBody>
     {/* Bklit chart — never Recharts */}

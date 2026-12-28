@@ -1,6 +1,6 @@
 # Layout Shell Anatomy
 
-The page shell is `assets/record-detail-layout.tsx` (copy it into the app). It is **not** part of `@docyrus/ui`. This doc explains its parts so you can adapt it confidently.
+The page shell is `assets/record-detail-layout.tsx` (copy it into the app). It is **not** part of `@kivacore/ui`. This doc explains its parts so you can adapt it confidently.
 
 ## Contents
 

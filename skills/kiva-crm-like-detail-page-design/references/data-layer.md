@@ -1,6 +1,6 @@
 # Data Layer
 
-How to fetch the record, its related lists, and build the attribute fields. Use generated collection hooks (`@docyrus/tanstack-db-generator`) where available; otherwise call the raw client.
+How to fetch the record, its related lists, and build the attribute fields. Use generated collection hooks (`@kivacore/tanstack-db-generator`) where available; otherwise call the raw client.
 
 ## Contents
 
@@ -74,7 +74,7 @@ See `tab-panels.md` for the exact payload shapes each panel expects.
 
 ## `unwrapListResponse`
 
-Docyrus list endpoints may return an array, `{ data: [...] }`, or a nested envelope. Normalize defensively before rendering:
+Kiva list endpoints may return an array, `{ data: [...] }`, or a nested envelope. Normalize defensively before rendering:
 
 ```tsx
 function unwrapListResponse<T>(value: unknown): Array<T> {

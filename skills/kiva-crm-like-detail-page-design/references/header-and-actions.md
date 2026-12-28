@@ -12,7 +12,7 @@ The attribute pane header carries the avatar/logo, title, subtitle, back button,
 
 ## Avatar / logo with click-to-upload
 
-`AvatarThumbnail` (`@/components/docyrus/avatar-thumbnail`) renders the image or a fallback icon. Wrap it in a button over a hidden file input for click-to-replace:
+`AvatarThumbnail` (`@/components/kiva/avatar-thumbnail`) renders the image or a fallback icon. Wrap it in a button over a hidden file input for click-to-replace:
 
 ```tsx
 const logoInputRef = useRef<HTMLInputElement>(null);
@@ -99,7 +99,7 @@ const attributeActions = (
 
 ## Email composer dialog
 
-`@docyrus/ui` ships `EmailComposer` (`@/components/docyrus/email-composer`) and `useDocyrusEmailComposer`. CRM pages usually wrap it in a small dialog opened from the email actions. Track a target and render conditionally:
+`@kivacore/ui` ships `EmailComposer` (`@/components/kiva/email-composer`) and `useKivaEmailComposer`. CRM pages usually wrap it in a small dialog opened from the email actions. Track a target and render conditionally:
 
 ```tsx
 const [emailTarget, setEmailTarget] = useState<{ to?: string; name?: string } | null>(null);
@@ -112,7 +112,7 @@ const [emailTarget, setEmailTarget] = useState<{ to?: string; name?: string } | 
   defaultSubject={emailTarget?.name} />
 ```
 
-`RecordEmailComposerDialog` is a thin app-local wrapper around `EmailComposer`; build one that mounts `<EmailComposer>` (or `useDocyrusEmailComposer` for full Docyrus messaging-API wiring: accounts dropdown + send mutation) inside a `Dialog`.
+`RecordEmailComposerDialog` is a thin app-local wrapper around `EmailComposer`; build one that mounts `<EmailComposer>` (or `useKivaEmailComposer` for full Kiva messaging-API wiring: accounts dropdown + send mutation) inside a `Dialog`.
 
 ## Related-record create dialog
 
@@ -126,4 +126,4 @@ const [emailTarget, setEmailTarget] = useState<{ to?: string; name?: string } | 
   onSuccess={() => queryClient.invalidateQueries({ queryKey: ['organization-contacts', organizationId] })} />
 ```
 
-Use `@docyrus/ui`'s `create-record-dialog` (`@/components/docyrus/create-record-dialog`) as the base — seed `initialValues` with the back-reference field so the new child is linked to this record.
+Use `@kivacore/ui`'s `create-record-dialog` (`@/components/kiva/create-record-dialog`) as the base — seed `initialValues` with the back-reference field so the new child is linked to this record.

@@ -2,15 +2,15 @@
  * Starter CRM record-detail page shell — copy into your app (e.g.
  * `src/components/crm/record-detail-layout.tsx`) and adapt.
  *
- * `@docyrus/ui` does NOT ship this shell; it ships the inline-edit detail
+ * `@kivacore/ui` does NOT ship this shell; it ships the inline-edit detail
  * system (EditableRecordDetail) and the tab panels. This file is the
  * composition layer: a two-pane layout (resizable attribute pane + tabbed
- * work area with an overflow "+N more" tab bar) that you fill with Docyrus
+ * work area with an overflow "+N more" tab bar) that you fill with Kiva
  * panels.
  *
  * Dependencies: shadcn primitives installed in your app (@/components/ui/*),
- * the EditableRecordDetail component installed via `docyrus add editable-record-detail`
- * (@/components/docyrus/editable-record-detail), cn from @/lib/utils, lucide-react.
+ * the EditableRecordDetail component installed via `kiva-ui add editable-record-detail`
+ * (@/components/kiva/editable-record-detail), cn from @/lib/utils, lucide-react.
  *
  * Removed from the production version (add back if needed): webphone dialer
  * column, i18n. Labels are plain props here.
@@ -51,7 +51,7 @@ import {
   type RecordDetailField,
   EditableRecordDetail,
   EditableRecordDetailField
-} from '@/components/docyrus/editable-record-detail';
+} from '@/components/kiva/editable-record-detail';
 
 const INITIAL_VISIBLE_FIELDS = 4;
 const PANEL_DEFAULT_WIDTH = 340;

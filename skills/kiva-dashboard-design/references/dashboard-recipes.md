@@ -1,20 +1,20 @@
 # Dashboard Recipes
 
-End-to-end patterns wiring the mandatory stack — **AwesomeStats** (KPI tiles) + **AwesomeCard** (panels) + **Bklit** (charts) — onto Docyrus data. For the data layer (collections, `.list()`, `calculations`, `pivot`, `formulas`, tenant formatting) see the `docyrus-app-dev-react` skill; for chart composition/theming see the `bklit-ui` skill.
+End-to-end patterns wiring the mandatory stack — **AwesomeStats** (KPI tiles) + **AwesomeCard** (panels) + **Bklit** (charts) — onto Kiva data. For the data layer (collections, `.list()`, `calculations`, `pivot`, `formulas`, tenant formatting) see the `kiva-app-dev-react` skill; for chart composition/theming see the `bklit-ui` skill.
 
 ## Page skeleton
 
 ```tsx
-import { AwesomeStats } from '@/components/docyrus/awesome-stats';
+import { AwesomeStats } from '@/components/kiva/awesome-stats';
 import {
   AwesomeCard, AwesomeCardHeader, AwesomeCardTitle, AwesomeCardIcon, AwesomeCardBody,
-} from '@/components/docyrus/awesome-card';
+} from '@/components/kiva/awesome-card';
 import {
   AreaChart, Area, BarChart, Bar, Grid, XAxis, BarXAxis, ChartTooltip, chartCssVars,
 } from '@bklitui/ui/charts';
 
 function Dashboard() {
-  const stats = useStatItems();          // AwesomeStatItem[] from Docyrus data
+  const stats = useStatItems();          // AwesomeStatItem[] from Kiva data
   const trend = useRevenueTrend();        // [{ month, revenue }]
   const byRegion = useRevenueByRegion();  // [{ region, revenue }]
 
@@ -32,7 +32,7 @@ function Dashboard() {
         <AwesomeCard patternStyle="stripes">
           <AwesomeCardHeader>
             <AwesomeCardTitle>Revenue Trend</AwesomeCardTitle>
-            <AwesomeCardIcon><DocyrusIcon icon="fas chart-area" /></AwesomeCardIcon>
+            <AwesomeCardIcon><KivaIcon icon="fas chart-area" /></AwesomeCardIcon>
           </AwesomeCardHeader>
           <AwesomeCardBody>
             <AreaChart data={trend} xDataKey="month">
@@ -64,7 +64,7 @@ function Dashboard() {
 }
 ```
 
-## Shaping Docyrus data into stat items
+## Shaping Kiva data into stat items
 
 Compute metrics with collection queries, then map into `AwesomeStatItem[]`. Use `id` for `count`, real slugs for `sum`/`avg`/etc.
 
@@ -85,7 +85,7 @@ function useStatItems(): AwesomeStatItem[] {
 }
 ```
 
-Drive `format.currency` / `format.locale` and any date formatting from tenant preferences (`@docyrus/app-utils` `numberUtils` / `dateUtils`) — don't hardcode.
+Drive `format.currency` / `format.locale` and any date formatting from tenant preferences (`@kivacore/app-utils` `numberUtils` / `dateUtils`) — don't hardcode.
 
 ## Layout cheat-sheet
 
@@ -104,8 +104,8 @@ Drive `format.currency` / `format.locale` and any date formatting from tenant pr
 
 ```bash
 npx shadcn@latest info --json                          # verify aliases + @bklit registry
-pnpm dlx @docyrus/cli add @docyrus/ui-awesome-card
-pnpm dlx @docyrus/cli add @docyrus/ui-awesome-stats
+pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-card
+pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-stats
 npx shadcn@latest add @bklit/area-chart @bklit/bar-chart    # + any other chart slugs used
 ```
 
@@ -114,4 +114,4 @@ npx shadcn@latest add @bklit/area-chart @bklit/bar-chart    # + any other chart 
 - ❌ `import { … } from 'recharts'` or `@/components/ui/chart` → use Bklit.
 - ❌ Raw `<Card>` panels → use `AwesomeCard`.
 - ❌ Hand-built KPI tile grids → use `AwesomeStats`.
-- ❌ Hardcoded currency/locale/separators → use `format` + `@docyrus/app-utils`.
+- ❌ Hardcoded currency/locale/separators → use `format` + `@kivacore/app-utils`.

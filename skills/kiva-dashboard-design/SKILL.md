@@ -1,19 +1,19 @@
 ---
-name: docyrus-dashboard-design
-description: Build Docyrus dashboards, analytics pages, KPI/metric views, and reporting screens with a fixed, opinionated component stack — Bklit UI for ALL charts/data-viz, AwesomeCard for ALL dashboard cards/panels, and AwesomeStats for ALL stat/metric/KPI cards. Use when creating or refactoring a dashboard, analytics view, reporting page, KPI grid, metric strip, overview/home screen, or any data-visualization layout in a Docyrus-backed React app. Triggers on "dashboard", "analytics page", "stat cards", "KPI cards", "metric cards", "charts", "data visualization", "reporting screen", "overview page", AwesomeCard, AwesomeStats, bklit, or chart composition. This skill OVERRIDES the default "Recharts / shadcn chart" and generic-card guidance from docyrus-app-dev-react.
+name: kiva-dashboard-design
+description: Build Kiva dashboards, analytics pages, KPI/metric views, and reporting screens with a fixed, opinionated component stack — Bklit UI for ALL charts/data-viz, AwesomeCard for ALL dashboard cards/panels, and AwesomeStats for ALL stat/metric/KPI cards. Use when creating or refactoring a dashboard, analytics view, reporting page, KPI grid, metric strip, overview/home screen, or any data-visualization layout in a Kiva-backed React app. Triggers on "dashboard", "analytics page", "stat cards", "KPI cards", "metric cards", "charts", "data visualization", "reporting screen", "overview page", AwesomeCard, AwesomeStats, bklit, or chart composition. This skill OVERRIDES the default "Recharts / shadcn chart" and generic-card guidance from kiva-app-dev-react.
 ---
 
-# Docyrus Dashboard Design
+# Kiva Dashboard Design
 
-Build dashboards, analytics, and reporting UIs for Docyrus-backed React apps with one **fixed component stack**. This skill is intentionally opinionated: when a dashboard surface is in scope, these three choices are **mandatory**, not suggestions.
+Build dashboards, analytics, and reporting UIs for Kiva-backed React apps with one **fixed component stack**. This skill is intentionally opinionated: when a dashboard surface is in scope, these three choices are **mandatory**, not suggestions.
 
 | Surface | MANDATORY component | Library | Install |
 |---------|---------------------|---------|---------|
 | **Every chart / data-viz** | Bklit charts (`LineChart`, `BarChart`, `AreaChart`, `PieChart`, `RingChart`, `GaugeChart`, …) | Bklit UI (`@bklit` registry) | `npx shadcn@latest add @bklit/<slug>` |
-| **Every dashboard card / panel** | `AwesomeCard` (+ `AwesomeCardHeader` / `Body` / `Value` / `Trend`) | docyrus-ui | `pnpm dlx @docyrus/cli add @docyrus/ui-awesome-card` |
-| **Every stat / KPI / metric card** | `AwesomeStats` (data-driven metric cards) | docyrus-ui | `pnpm dlx @docyrus/cli add @docyrus/ui-awesome-stats` |
+| **Every dashboard card / panel** | `AwesomeCard` (+ `AwesomeCardHeader` / `Body` / `Value` / `Trend`) | kiva-ui | `pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-card` |
+| **Every stat / KPI / metric card** | `AwesomeStats` (data-driven metric cards) | kiva-ui | `pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-stats` |
 
-> This **overrides** the default guidance in `docyrus-app-dev-react` ("Prefer Recharts / shadcn chart", generic `Card`). On dashboard/analytics/reporting work, do not reach for Recharts, the shadcn `chart` primitive, raw `<Card>`, or hand-rolled stat tiles. Use the stack above.
+> This **overrides** the default guidance in `kiva-app-dev-react` ("Prefer Recharts / shadcn chart", generic `Card`). On dashboard/analytics/reporting work, do not reach for Recharts, the shadcn `chart` primitive, raw `<Card>`, or hand-rolled stat tiles. Use the stack above.
 
 ## The One Rule
 
@@ -41,13 +41,13 @@ Rule of thumb: **3+ comparable metrics → `AwesomeStats`. One metric or mixed c
 2. **Check what's installed**, then install the missing pieces:
    ```bash
    npx shadcn@latest info --json                          # framework, aliases, registries
-   pnpm dlx @docyrus/cli add @docyrus/ui-awesome-card     # if not present
-   pnpm dlx @docyrus/cli add @docyrus/ui-awesome-stats    # if not present
+   pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-card     # if not present
+   pnpm dlx @kivacore/ui-cli add @kivacore/ui-awesome-stats    # if not present
    npx shadcn@latest add @bklit/<slug>                     # per chart you use
    ```
    Confirm the `@bklit` registry is configured in `components.json` before adding charts (see the **bklit-ui** skill).
 3. **Lay out the page** top-down: KPI strip (`AwesomeStats`) → chart panels (`AwesomeCard` wrapping Bklit charts) → tables/detail.
-4. **Feed real data** via Docyrus collections/queries (use the `docyrus-app-dev-react` skill for `.list()` + `calculations`/`pivot`/`formulas`). Shape it into `AwesomeStats` items and Bklit `data` arrays.
+4. **Feed real data** via Kiva collections/queries (use the `kiva-app-dev-react` skill for `.list()` + `calculations`/`pivot`/`formulas`). Shape it into `AwesomeStats` items and Bklit `data` arrays.
 5. **Theme & compose correctly** — Bklit composition + `chartCssVars`; AwesomeStats `format` for tenant-aware number/currency formatting.
 6. **Verify** typecheck + a quick visual check.
 
@@ -90,13 +90,13 @@ Gotchas confirmed from the live Bklit docs: import everything from `@bklitui/ui/
 
 ## Cards — AwesomeCard (mandatory for all dashboard panels)
 
-A card with a hatched-stripe header and an inset content area. Wrap **every** dashboard panel in it. Details: `references/awesome-card.md`. Import: `@docyrus/ui/components/awesome-card` (package) or `@/components/docyrus/awesome-card` (CLI-installed app source) — examples below use the app path.
+A card with a hatched-stripe header and an inset content area. Wrap **every** dashboard panel in it. Details: `references/awesome-card.md`. Import: `@kivacore/ui/components/awesome-card` (package) or `@/components/kiva/awesome-card` (CLI-installed app source) — examples below use the app path.
 
 ```tsx
 import {
   AwesomeCard, AwesomeCardHeader, AwesomeCardTitle, AwesomeCardIcon,
   AwesomeCardBody, AwesomeCardValue, AwesomeCardTrend,
-} from '@/components/docyrus/awesome-card';
+} from '@/components/kiva/awesome-card';
 
 // Headline metric panel
 <AwesomeCard patternStyle="stripes">
@@ -128,8 +128,8 @@ Key props: `patternStyle` (`'stripes' | 'dots' | …`), `collapsible`, `expandab
 Data-driven metric cards: pass an `items` array and a `layout`. Renders grid / flex (wrap or scroll) / tabs, with comparison deltas, built-in mini-charts, `Intl.NumberFormat` value formatting, drag-and-drop reordering, and per-card menus. Details: `references/awesome-stats.md`.
 
 ```tsx
-import { AwesomeStats } from '@/components/docyrus/awesome-stats';
-import type { AwesomeStatItem } from '@/components/docyrus/awesome-stats';
+import { AwesomeStats } from '@/components/kiva/awesome-stats';
+import type { AwesomeStatItem } from '@/components/kiva/awesome-stats';
 
 const items: AwesomeStatItem[] = [
   {
@@ -137,7 +137,7 @@ const items: AwesomeStatItem[] = [
     eyebrow: 'USD',
     title: 'Gross Total',
     subtitle: '128 reports',
-    icon: 'fal sack-dollar',            // DocyrusIcon string or ReactNode
+    icon: 'fal sack-dollar',            // KivaIcon string or ReactNode
     color: 'emerald',
     value: 184250,
     format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 },
@@ -162,20 +162,20 @@ Layouts: `{ type: 'grid', columns, maxCardWidth?, gap? }` · `{ type: 'flex', be
 2. **Dashboard panels = AwesomeCard, always.** No raw `<Card>` for dashboard sections.
 3. **KPI/metric tiles = AwesomeStats, always.** Don't hand-build value+trend grids.
 4. **Install, don't reimplement.** Add from the registries; compose with props.
-5. **Read the docs before guessing props.** Bklit → `bklit-ui` skill + `ui.bklit.com/docs`. AwesomeCard/AwesomeStats → the reference files here + `https://alpha-ui.docy.app/docs/web/components/<name>/llms.txt`.
-6. **Tenant-aware formatting.** Use `AwesomeStats` `format` (Intl) and `@docyrus/app-utils` `numberUtils`/`dateUtils` — never hardcode locale, currency, or separators when tenant preferences should drive them. (See `docyrus-app-dev-react`.)
-7. **Real data via Docyrus collections.** Compute metrics with `.list()` + `calculations` / `pivot` / `formulas`; shape into stat items and chart `data`. (See `docyrus-app-dev-react`.)
+5. **Read the docs before guessing props.** Bklit → `bklit-ui` skill + `ui.bklit.com/docs`. AwesomeCard/AwesomeStats → the reference files here + `https://ui.kivacore.com/docs/web/components/<name>/llms.txt`.
+6. **Tenant-aware formatting.** Use `AwesomeStats` `format` (Intl) and `@kivacore/app-utils` `numberUtils`/`dateUtils` — never hardcode locale, currency, or separators when tenant preferences should drive them. (See `kiva-app-dev-react`.)
+7. **Real data via Kiva collections.** Compute metrics with `.list()` + `calculations` / `pivot` / `formulas`; shape into stat items and chart `data`. (See `kiva-app-dev-react`.)
 8. **Icons** follow the project order: hugeicons → fontawesome light → lucide.
 
 ## Relationship to other skills
 
 - **`bklit-ui`** — the authoritative chart skill. Defer to it for all chart composition, theming, animation, tooltips, and the registry setup. This skill only mandates *that* you use Bklit and points you there.
-- **`docyrus-app-dev-react`** — app architecture, auth, collections, queries, formatting. Use it for the data layer that feeds these dashboards. This skill overrides only its chart/card/stat component choices for dashboard surfaces.
+- **`kiva-app-dev-react`** — app architecture, auth, collections, queries, formatting. Use it for the data layer that feeds these dashboards. This skill overrides only its chart/card/stat component choices for dashboard surfaces.
 - **`kiva-data-grid-page-design`** — for the table/list parts of a screen (a dashboard often pairs a KPI strip + charts on top with a grid below).
 
 ## References
 
 - `references/awesome-card.md` — full AwesomeCard prop & slot reference, patterns, collapsible/expandable usage.
 - `references/awesome-stats.md` — full AwesomeStats item/layout/comparison/format/miniChart/menu reference and recipes.
-- `references/dashboard-recipes.md` — end-to-end page layouts wiring all three together with Docyrus data.
+- `references/dashboard-recipes.md` — end-to-end page layouts wiring all three together with Kiva data.
 - the **bklit-ui** skill — charts (composition, theming, animation, catalog).

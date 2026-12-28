@@ -1,6 +1,6 @@
 # Tab Panels
 
-Each tab's `content` is one of: a KPI/overview composition, a `@docyrus/ui` panel, a related-records table, or a `RecordTabPlaceholder`. Build the `tabs` array with `useMemo` and append conditional tabs only when their data exists.
+Each tab's `content` is one of: a KPI/overview composition, a `@kivacore/ui` panel, a related-records table, or a `RecordTabPlaceholder`. Build the `tabs` array with `useMemo` and append conditional tabs only when their data exists.
 
 ## Contents
 
@@ -55,7 +55,7 @@ KPI highlights + a trimmed recent-activity feed:
 
 ## Activity → `RecordActivityPanel`
 
-Import from `@/components/docyrus/record-activity-panel`.
+Import from `@/components/kiva/record-activity-panel`.
 
 ```ts
 interface RecordActivityPanelProps {
@@ -69,11 +69,11 @@ interface RecordActivityPanelProps {
 
 ## Comments → `CommentsPanel`
 
-Import from `@/components/docyrus/comments-panel`.
+Import from `@/components/kiva/comments-panel`.
 
 ```ts
 interface CommentsPanelProps {
-  comments: Array<DocyrusComment>;
+  comments: Array<KivaComment>;
   currentUser?: CommentUser;                 // { id, firstname?, lastname? }
   users?: Array<CommentUser>;                // for @mentions
   title?: string;                            // default 'Comments'
@@ -88,36 +88,36 @@ interface CommentsPanelProps {
 }
 ```
 
-`DocyrusComment` = `{ id, message, attachments, created_on, created_by, parent_id, … }` (threading via `parent_id`). Wire the three handlers to `POST` / `PATCH` / `DELETE` on `/items/:id/comments` and invalidate the comments query. Map your user/current-user records to `{ id, firstname, lastname }`.
+`KivaComment` = `{ id, message, attachments, created_on, created_by, parent_id, … }` (threading via `parent_id`). Wire the three handlers to `POST` / `PATCH` / `DELETE` on `/items/:id/comments` and invalidate the comments query. Map your user/current-user records to `{ id, firstname, lastname }`.
 
 ## Files → `FileAttachmentPanel`
 
-Import from `@/components/docyrus/file-attachment-panel`.
+Import from `@/components/kiva/file-attachment-panel`.
 
 ```ts
 // key props (more exist: accept, maxFiles, oneDriveConfig, googleDriveConfig, onFileOpen…)
 interface FileAttachmentPanelProps {
-  files: Array<DocyrusFile>;
+  files: Array<KivaFile>;
   title?: string;                            // default 'Attachments'
   editable?: boolean;                        // default true
   isLoading?: boolean;
   maxHeight?: number;                        // default 560
   maxFileSize?: number;                      // default 50 MB
-  onUploadFile?: (file: File) => Promise<DocyrusFile>;
+  onUploadFile?: (file: File) => Promise<KivaFile>;
   onDeleteFile?: (fileId: string) => void | Promise<void>;
   onInsertExternalFiles?: (files: Array<ExternalFilePayload>) => void | Promise<void>;
   isDeletePending?: boolean;
 }
 ```
 
-`onUploadFile` should `POST` multipart to `/items/:id/files/upload` and return the created `DocyrusFile`; `onDeleteFile` `DELETE`s `/items/:id/files/:fileId`. Invalidate the files query in both. The panel manages upload progress, list/grid view toggle, and the delete-confirm dialog internally.
+`onUploadFile` should `POST` multipart to `/items/:id/files/upload` and return the created `KivaFile`; `onDeleteFile` `DELETE`s `/items/:id/files/:fileId`. Invalidate the files query in both. The panel manages upload progress, list/grid view toggle, and the delete-confirm dialog internally.
 
 ## Related records (tables)
 
 Two options:
 
 1. **Lightweight custom table** (what the reference CRM page uses) — a simple search `Input` + mapped rows of `Button`s, taking `{ items, isLoading, emptyLabel, onOpen…, onAdd… }`. Best for compact, action-oriented lists (contacts with email/call/sms buttons, deals, subsidiaries). Build per related type; keep row actions (`onOpenContact`, `onEmail`, `onCall`) as props so the page owns navigation.
-2. **Full `DataGrid` / `useDocyrusDataGrid`** — when the tab needs sorting, filtering, saved views, or many columns. Render inside a `bare: true` tab. Load the `kiva-data-grid-page-design` skill.
+2. **Full `DataGrid` / `useKivaDataGrid`** — when the tab needs sorting, filtering, saved views, or many columns. Render inside a `bare: true` tab. Load the `kiva-data-grid-page-design` skill.
 
 Either way, the data comes from the related-list query (see `data-layer.md`); the table is presentational.
 
